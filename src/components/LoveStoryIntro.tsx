@@ -121,9 +121,88 @@ function CharlieBoyRig({
           {/* Navy shorts */}
           <path d="M-16 25 L-18 39 L-2 39 L0 33 L2 39 L18 39 L16 25 Z" fill="#233a5e" />
 
-          {/* Left & Right sleeves / arms */}
-          <path d="M-16 4 L-26 14 L-20 22 L-14 14 Z" fill="#d94632" />
-          <path d="M16 4 L26 14 L20 22 L14 14 Z" fill="#d94632" />
+          {/* Clean outlined cartoon arms (dark outline FIRST, skin fill SECOND so there is never a dark line down the middle!) */}
+          {/* Left arm always rests naturally by his side */}
+          <path d="M-20 15 Q-24 23 -20 31" fill="none" stroke="#2b1e16" strokeWidth="9.4" />
+          <path d="M-20 15 Q-24 23 -20 31" fill="none" stroke="#fde0c8" strokeWidth="5.0" />
+          <circle cx="-20" cy="31.5" r="3.6" fill="#fde0c8" strokeWidth="2.2" />
+
+          {/* Right arm in default standing pose */}
+          {!holdingKite && !holdingPhone && (
+            <>
+              <path d="M20 15 Q24 23 20 31" fill="none" stroke="#2b1e16" strokeWidth="9.4" />
+              <path d="M20 15 Q24 23 20 31" fill="none" stroke="#fde0c8" strokeWidth="5.0" />
+              <circle cx="20" cy="31.5" r="3.6" fill="#fde0c8" strokeWidth="2.2" />
+            </>
+          )}
+
+          {/* Optional Red Diamond Kite held cleanly in right hand (exact from uploaded reference!) */}
+          {holdingKite && (
+            <g transform="translate(20 15)">
+              <g className="boy-kite">
+                {/* Kite string trailing gently */}
+                <path
+                  d="M19 12 Q24 26 14 38"
+                  fill="none"
+                  stroke="#f5d07a"
+                  strokeWidth="1.6"
+                  strokeDasharray="3 2"
+                />
+                {/* Diamond Red Kite */}
+                <g transform="translate(20 -6) rotate(-14)">
+                  <polygon
+                    points="0,-24 15,0 0,24 -15,0"
+                    fill="#df503a"
+                    stroke="#2b1e16"
+                    strokeWidth="2.3"
+                  />
+                  <line x1="0" y1="-24" x2="0" y2="24" stroke="#5c2818" strokeWidth="1.6" />
+                  <line x1="-15" y1="0" x2="15" y2="0" stroke="#5c2818" strokeWidth="1.6" />
+                </g>
+                {/* Solid outlined right arm & hand gripping the kite */}
+                <path d="M0 0 Q7 5 14 2" fill="none" stroke="#2b1e16" strokeWidth="9.4" />
+                <path d="M0 0 Q7 5 14 2" fill="none" stroke="#fde0c8" strokeWidth="5.0" />
+                <circle cx="14.5" cy="2" r="3.8" fill="#fde0c8" strokeWidth="2.2" />
+              </g>
+            </g>
+          )}
+
+          {/* Optional Glowing Smartphone held neatly in right hand */}
+          {holdingPhone && (
+            <>
+              <path d="M20 15 Q26 19 21 22" fill="none" stroke="#2b1e16" strokeWidth="9.4" />
+              <path d="M20 15 Q26 19 21 22" fill="none" stroke="#fde0c8" strokeWidth="5.0" />
+              <g transform="translate(24 18)">
+                <rect
+                  x="-7"
+                  y="-6"
+                  width="16"
+                  height="11"
+                  rx="2.6"
+                  transform="rotate(-12 1 0)"
+                  fill="#161f38"
+                  stroke="#f5d07a"
+                  strokeWidth="1.7"
+                />
+                <rect
+                  x="-4.8"
+                  y="-3.8"
+                  width="11.6"
+                  height="6.8"
+                  rx="1.3"
+                  transform="rotate(-12 1 0)"
+                  fill="#ffe5a3"
+                  opacity="0.86"
+                  stroke="none"
+                />
+              </g>
+              <circle cx="20.5" cy="22" r="3.6" fill="#fde0c8" strokeWidth="2.2" />
+            </>
+          )}
+
+          {/* Left & Right Red Polo Sleeves layered cleanly over arm shoulders */}
+          <path d="M-15 3 L-26 14 L-19 20 L-14 13 Z" fill="#d94632" />
+          <path d="M15 3 L26 14 L19 20 L14 13 Z" fill="#d94632" />
 
           {/* Coral-Red Polo Shirt */}
           <path d="M-17 1 L-20 27 L20 27 L17 1 Z" fill="#d94632" />
@@ -139,74 +218,6 @@ function CharlieBoyRig({
 
           {/* Shirt Collar */}
           <path d="M-9 1 L0 8 L9 1" fill="#d94632" strokeWidth="2.2" />
-
-          {/* Cute arms & hands */}
-          {!holdingKite && !holdingPhone && (
-            <>
-              <path d="M-21 19 Q-24 27 -17 31" fill="none" stroke="#fde0c8" strokeWidth="6" />
-              <path d="M-21 19 Q-24 27 -17 31" fill="none" stroke="#2b1e16" strokeWidth="2.2" />
-              <path d="M21 19 Q24 27 17 31" fill="none" stroke="#fde0c8" strokeWidth="6" />
-              <path d="M21 19 Q24 27 17 31" fill="none" stroke="#2b1e16" strokeWidth="2.2" />
-            </>
-          )}
-
-          {/* Optional Red Diamond Kite (directly from uploaded reference!) */}
-          {holdingKite && (
-            <g transform="translate(24 14)">
-              <g className="boy-kite">
-                <path d="M-6 4 Q2 8 10 4" fill="none" stroke="#fde0c8" strokeWidth="6" />
-                <path d="M-6 4 Q2 8 10 4" fill="none" stroke="#2b1e16" strokeWidth="2.2" />
-                <circle cx="11" cy="4" r="4" fill="#fde0c8" strokeWidth="2.2" />
-                {/* Kite string trailing down */}
-                <path
-                  d="M12 18 Q18 32 8 42"
-                  fill="none"
-                  stroke="#f5d07a"
-                  strokeWidth="1.6"
-                  strokeDasharray="3 2"
-                />
-                {/* Diamond Red Kite */}
-                <g transform="translate(14 -4) rotate(-14)">
-                  <polygon
-                    points="0,-24 15,0 0,24 -15,0"
-                    fill="#df503a"
-                    stroke="#2b1e16"
-                    strokeWidth="2.3"
-                  />
-                  <line x1="0" y1="-24" x2="0" y2="24" stroke="#5c2818" strokeWidth="1.6" />
-                  <line x1="-15" y1="0" x2="15" y2="0" stroke="#5c2818" strokeWidth="1.6" />
-                </g>
-              </g>
-            </g>
-          )}
-
-          {/* Optional Glowing Smartphone */}
-          {holdingPhone && (
-            <g transform="translate(20 18)">
-              <rect
-                x="-8"
-                y="-6"
-                width="18"
-                height="12"
-                rx="2.8"
-                transform="rotate(-10 1 0)"
-                fill="#161f38"
-                stroke="#f5d07a"
-                strokeWidth="1.7"
-              />
-              <rect
-                x="-5.5"
-                y="-3.8"
-                width="13"
-                height="7.6"
-                rx="1.4"
-                transform="rotate(-10 1 0)"
-                fill="#ffe5a3"
-                opacity="0.82"
-                stroke="none"
-              />
-            </g>
-          )}
         </g>
 
         {/* Iconic Round Peanuts Head */}
@@ -342,6 +353,30 @@ function MiYoungGirlRig({
           <path d="M16 17 L27 12 L24 22 L17 21 Z" fill="#6f9fc4" />
           <path d="M18 21 L26 26 L21 30 L16 24 Z" fill="#5e8eb5" />
 
+          {/* Clean outlined standing / phone arms behind puffed sleeves (outline FIRST, peach fill SECOND!) */}
+          {!holdingNotebook && !holdingPhone && (
+            <>
+              <path d="M-19 15 Q-24 23 -21 31" fill="none" stroke="#2b1e16" strokeWidth="9.0" />
+              <path d="M-19 15 Q-24 23 -21 31" fill="none" stroke="#fde0c8" strokeWidth="4.6" />
+              <circle cx="-21" cy="31.5" r="3.5" fill="#fde0c8" strokeWidth="2.1" />
+
+              <path d="M19 15 Q24 23 21 31" fill="none" stroke="#2b1e16" strokeWidth="9.0" />
+              <path d="M19 15 Q24 23 21 31" fill="none" stroke="#fde0c8" strokeWidth="4.6" />
+              <circle cx="21" cy="31.5" r="3.5" fill="#fde0c8" strokeWidth="2.1" />
+            </>
+          )}
+
+          {holdingPhone && !holdingNotebook && (
+            <>
+              <path d="M19 15 Q24 23 21 31" fill="none" stroke="#2b1e16" strokeWidth="9.0" />
+              <path d="M19 15 Q24 23 21 31" fill="none" stroke="#fde0c8" strokeWidth="4.6" />
+              <circle cx="21" cy="31.5" r="3.5" fill="#fde0c8" strokeWidth="2.1" />
+
+              <path d="M-19 15 Q-25 19 -20 22" fill="none" stroke="#2b1e16" strokeWidth="9.0" />
+              <path d="M-19 15 Q-25 19 -20 22" fill="none" stroke="#fde0c8" strokeWidth="4.6" />
+            </>
+          )}
+
           {/* Puffed Sleeves */}
           <circle cx="-18" cy="11" r="7.5" fill="#6f9fc4" />
           <circle cx="18" cy="11" r="7.5" fill="#6f9fc4" />
@@ -367,59 +402,65 @@ function MiYoungGirlRig({
           {/* Waist seam */}
           <path d="M-16 19 Q0 22 16 19" fill="none" strokeWidth="2" />
 
-          {/* Arms & Optional Spiral Notebook with Daisy Flower (exact from image 1!) */}
-          {holdingNotebook ? (
-            <g transform="translate(0 18)">
-              {/* Little Cream Spiral Notebook */}
-              <rect x="-9" y="-5" width="18" height="21" rx="2" fill="#fffaf0" strokeWidth="2" />
-              <line x1="-6" y1="-6" x2="-6" y2="-3" strokeWidth="1.6" />
-              <line x1="-2" y1="-6" x2="-2" y2="-3" strokeWidth="1.6" />
-              <line x1="2" y1="-6" x2="2" y2="-3" strokeWidth="1.6" />
-              <line x1="6" y1="-6" x2="6" y2="-3" strokeWidth="1.6" />
-              {/* Cute White Daisy Flower tucked into the notebook */}
-              <g transform="translate(10 -7)">
-                <circle cx="0" cy="-4.5" r="2.6" fill="#fff" strokeWidth="1.3" />
-                <circle cx="4.2" cy="-1.2" r="2.6" fill="#fff" strokeWidth="1.3" />
-                <circle cx="2.6" cy="3.8" r="2.6" fill="#fff" strokeWidth="1.3" />
-                <circle cx="-2.6" cy="3.8" r="2.6" fill="#fff" strokeWidth="1.3" />
-                <circle cx="-4.2" cy="-1.2" r="2.6" fill="#fff" strokeWidth="1.3" />
-                <circle cx="0" cy="0" r="2.5" fill="#f7cf54" strokeWidth="1.2" />
+          {/* Optional Spiral Notebook with Daisy Flower & Forearms clasping it cleanly (exact from image 1!) */}
+          {holdingNotebook && (
+            <g>
+              <path d="M-18 15 Q-19 24 -9 24" fill="none" stroke="#2b1e16" strokeWidth="8.8" />
+              <path d="M-18 15 Q-19 24 -9 24" fill="none" stroke="#fde0c8" strokeWidth="4.6" />
+              <path d="M18 15 Q19 24 9 24" fill="none" stroke="#2b1e16" strokeWidth="8.8" />
+              <path d="M18 15 Q19 24 9 24" fill="none" stroke="#fde0c8" strokeWidth="4.6" />
+
+              <g transform="translate(0 18)">
+                {/* Little Cream Spiral Notebook */}
+                <rect x="-9" y="-5" width="18" height="21" rx="2" fill="#fffaf0" strokeWidth="2" />
+                <line x1="-6" y1="-6" x2="-6" y2="-3" strokeWidth="1.6" />
+                <line x1="-2" y1="-6" x2="-2" y2="-3" strokeWidth="1.6" />
+                <line x1="2" y1="-6" x2="2" y2="-3" strokeWidth="1.6" />
+                <line x1="6" y1="-6" x2="6" y2="-3" strokeWidth="1.6" />
+                {/* Cute White Daisy Flower tucked into the notebook */}
+                <g transform="translate(10 -7)">
+                  <circle cx="0" cy="-4.5" r="2.6" fill="#fff" strokeWidth="1.3" />
+                  <circle cx="4.2" cy="-1.2" r="2.6" fill="#fff" strokeWidth="1.3" />
+                  <circle cx="2.6" cy="3.8" r="2.6" fill="#fff" strokeWidth="1.3" />
+                  <circle cx="-2.6" cy="3.8" r="2.6" fill="#fff" strokeWidth="1.3" />
+                  <circle cx="-4.2" cy="-1.2" r="2.6" fill="#fff" strokeWidth="1.3" />
+                  <circle cx="0" cy="0" r="2.5" fill="#f7cf54" strokeWidth="1.2" />
+                </g>
+                {/* Little Hands clasping notebook */}
+                <circle cx="-8.5" cy="6" r="4.0" fill="#fde0c8" strokeWidth="2.1" />
+                <circle cx="8.5" cy="6" r="4.0" fill="#fde0c8" strokeWidth="2.1" />
               </g>
-              {/* Little Hands clasping notebook */}
-              <circle cx="-8" cy="6" r="4.2" fill="#fde0c8" strokeWidth="2.1" />
-              <circle cx="8" cy="6" r="4.2" fill="#fde0c8" strokeWidth="2.1" />
             </g>
-          ) : holdingPhone ? (
-            <g transform="translate(-20 18)">
-              <rect
-                x="-10"
-                y="-6"
-                width="18"
-                height="12"
-                rx="2.8"
-                transform="rotate(10 -1 0)"
-                fill="#161f38"
-                stroke="#ffadbd"
-                strokeWidth="1.7"
-              />
-              <rect
-                x="-7.5"
-                y="-3.8"
-                width="13"
-                height="7.6"
-                rx="1.4"
-                transform="rotate(10 -1 0)"
-                fill="#ffd2dc"
-                opacity="0.86"
-                stroke="none"
-              />
-            </g>
-          ) : (
+          )}
+
+          {/* Optional Glowing Smartphone in left hand */}
+          {holdingPhone && !holdingNotebook && (
             <>
-              <path d="M-19 16 Q-23 24 -16 28" fill="none" stroke="#fde0c8" strokeWidth="5.6" />
-              <path d="M-19 16 Q-23 24 -16 28" fill="none" stroke="#2b1e16" strokeWidth="2.2" />
-              <path d="M19 16 Q23 24 16 28" fill="none" stroke="#fde0c8" strokeWidth="5.6" />
-              <path d="M19 16 Q23 24 16 28" fill="none" stroke="#2b1e16" strokeWidth="2.2" />
+              <g transform="translate(-24 18)">
+                <rect
+                  x="-9"
+                  y="-6"
+                  width="16"
+                  height="11"
+                  rx="2.6"
+                  transform="rotate(12 -1 0)"
+                  fill="#161f38"
+                  stroke="#ffadbd"
+                  strokeWidth="1.7"
+                />
+                <rect
+                  x="-6.8"
+                  y="-3.8"
+                  width="11.6"
+                  height="6.8"
+                  rx="1.3"
+                  transform="rotate(12 -1 0)"
+                  fill="#ffd2dc"
+                  opacity="0.88"
+                  stroke="none"
+                />
+              </g>
+              <circle cx="-19.5" cy="22" r="3.5" fill="#fde0c8" strokeWidth="2.1" />
             </>
           )}
         </g>

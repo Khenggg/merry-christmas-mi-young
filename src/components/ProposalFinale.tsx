@@ -153,6 +153,12 @@ function KneelingBoyRig({ x, y, scale = 1 }: { x: number; y: number; scale?: num
           <rect x="13" y="40" width="9" height="5" rx="1.5" fill="#fffaf0" />
           <ellipse cx="20" cy="46" rx="8" ry="4.2" fill="#7c4f2d" />
 
+          {/* Left resting arm by his side */}
+          <path d="M-14 10 Q-20 18 -14 25" fill="none" stroke="#2b1e16" strokeWidth="9.0" />
+          <path d="M-14 10 Q-20 18 -14 25" fill="none" stroke="#fde0c8" strokeWidth="4.6" />
+          <circle cx="-13.5" cy="25.5" r="3.6" fill="#fde0c8" strokeWidth="2.1" />
+          <path d="M-13 2 L-22 10 L-16 16 L-11 10 Z" fill="#d94632" />
+
           {/* Red Polo Shirt with Iconic Black Zigzag */}
           <path d="M-15 0 L-18 26 L16 26 L14 0 Z" fill="#d94632" />
           <path
@@ -164,21 +170,24 @@ function KneelingBoyRig({ x, y, scale = 1 }: { x: number; y: number; scale?: num
           />
           <path d="M-8 0 L0 7 L8 0" fill="#d94632" strokeWidth="2" />
 
-          {/* Outstretched Arm Offering the Sparkling Miniature Hand Mirror */}
-          <g transform="translate(18 10)">
+          {/* Outstretched Right Arm Offering the Sparkling Miniature Hand Mirror (outline FIRST, skin fill SECOND!) */}
+          <g transform="translate(14 10)">
             <g className="boy-mirror-offer">
-              <path d="M-6 2 Q8 0 22 -4" fill="none" stroke="#fde0c8" strokeWidth="7" />
-              <path d="M-6 2 Q8 0 22 -4" fill="none" stroke="#2b1e16" strokeWidth="2.2" />
-              <circle cx="23" cy="-4" r="4.2" fill="#fde0c8" />
-              {/* Miniature sparkling golden hand mirror */}
-              <g transform="translate(27 -16) rotate(14)">
+              {/* Miniature sparkling golden hand mirror seated neatly inside hand */}
+              <g transform="translate(26 -14) rotate(12)">
                 <circle cx="0" cy="-6" r="18" fill="url(#p-diamond-aura)" opacity="0.72" stroke="none" />
                 <rect x="-2.2" y="4" width="4.4" height="14" rx="2" fill="#e5b855" strokeWidth="1.4" />
                 <ellipse cx="0" cy="-6" rx="9" ry="11.5" fill="#e8be5f" strokeWidth="1.6" />
                 <ellipse cx="0" cy="-6" rx="6.6" ry="8.8" fill="url(#p-mirror-glass)" stroke="#9c6e1f" strokeWidth="1.1" />
               </g>
+              {/* Solid outlined arm + rounded hand holding handle */}
+              <path d="M2 2 Q12 1 24 -3" fill="none" stroke="#2b1e16" strokeWidth="9.4" />
+              <path d="M2 2 Q12 1 24 -3" fill="none" stroke="#fde0c8" strokeWidth="5.0" />
+              <circle cx="24.5" cy="-3" r="4.0" fill="#fde0c8" strokeWidth="2.2" />
             </g>
           </g>
+          {/* Right Red Polo Sleeve overlapping shoulder seam cleanly */}
+          <path d="M10 2 L22 8 L17 16 L9 12 Z" fill="#d94632" />
         </g>
 
         {/* Hopeful Tilted Round Head */}
@@ -230,8 +239,6 @@ function SurprisedMiYoungRig({ x, y, scale = 1 }: { x: number; y: number; scale?
 
           {/* Blue Polka-Dot Dress */}
           <path d="M15 15 L25 10 L23 20 L16 19 Z" fill="#6f9fc4" />
-          <circle cx="-17" cy="9" r="7" fill="#6f9fc4" />
-          <circle cx="17" cy="9" r="7" fill="#6f9fc4" />
           <path d="M-14 0 L-23 33 Q0 38 23 33 L14 0 Z" fill="#6f9fc4" />
           <g fill="#3a6b92" stroke="none">
             <circle cx="-7" cy="11" r="2" />
@@ -242,13 +249,15 @@ function SurprisedMiYoungRig({ x, y, scale = 1 }: { x: number; y: number; scale?
             <circle cx="2" cy="29" r="2" />
           </g>
 
-          {/* Hands lifted sweetly near cheeks in happy surprise! */}
-          <path d="M-16 12 Q-20 4 -12 0" fill="none" stroke="#fde0c8" strokeWidth="5.4" />
-          <path d="M-16 12 Q-20 4 -12 0" fill="none" stroke="#2b1e16" strokeWidth="2.1" />
-          <circle cx="-11" cy="0" r="3.8" fill="#fde0c8" />
-          <path d="M16 12 Q18 4 11 0" fill="none" stroke="#fde0c8" strokeWidth="5.4" />
-          <path d="M16 12 Q18 4 11 0" fill="none" stroke="#2b1e16" strokeWidth="2.1" />
-          <circle cx="10" cy="0" r="3.8" fill="#fde0c8" />
+          {/* Hands lifted sweetly near cheeks in happy surprise (emerge cleanly out of puffed sleeves!) */}
+          <path d="M-18 11 Q-25 4 -15 -2" fill="none" stroke="#2b1e16" strokeWidth="8.8" />
+          <path d="M-18 11 Q-25 4 -15 -2" fill="none" stroke="#fde0c8" strokeWidth="4.6" />
+          <path d="M18 11 Q25 4 15 -2" fill="none" stroke="#2b1e16" strokeWidth="8.8" />
+          <path d="M18 11 Q25 4 15 -2" fill="none" stroke="#fde0c8" strokeWidth="4.6" />
+          <circle cx="-17" cy="9" r="7" fill="#6f9fc4" />
+          <circle cx="17" cy="9" r="7" fill="#6f9fc4" />
+          <circle cx="-14.5" cy="-2.5" r="3.7" fill="#fde0c8" strokeWidth="2.1" />
+          <circle cx="14.5" cy="-2.5" r="3.7" fill="#fde0c8" strokeWidth="2.1" />
         </g>
 
         {/* Golden-Blonde Sally Head */}
@@ -357,21 +366,20 @@ function HuggingCoupleRig() {
           </g>
         </g>
 
-        {/* Warm Wrapping Hug Arms */}
-        <path
-          d="M-22 12 Q0 24 22 12"
-          fill="none"
-          stroke="#fde0c8"
-          strokeWidth="6.5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M-22 12 Q0 24 22 12"
-          fill="none"
-          stroke="#2b1e16"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
+        {/* Warm Wrapping Hug Arms with Matching Sleeves (outline FIRST, skin fill SECOND!) */}
+        <g stroke="#2b1e16" strokeLinecap="round" strokeLinejoin="round">
+          {/* Mi Young's right arm wrapping tenderly around Boy */}
+          <path d="M29 14 Q14 21 0 15" fill="none" stroke="#2b1e16" strokeWidth="9.0" />
+          <path d="M29 14 Q14 21 0 15" fill="none" stroke="#fde0c8" strokeWidth="4.6" />
+          <circle cx="-0.5" cy="15" r="3.5" fill="#fde0c8" strokeWidth="2.1" />
+          <circle cx="30" cy="11" r="6.8" fill="#6f9fc4" strokeWidth="2.3" />
+
+          {/* Boy's left arm wrapping warmly around Mi Young */}
+          <path d="M-29 15 Q-6 26 18 18" fill="none" stroke="#2b1e16" strokeWidth="9.4" />
+          <path d="M-29 15 Q-6 26 18 18" fill="none" stroke="#fde0c8" strokeWidth="5.0" />
+          <circle cx="19" cy="17.5" r="3.8" fill="#fde0c8" strokeWidth="2.2" />
+          <path d="M-29 3 L-37 14 L-29 20 L-23 12 Z" fill="#d94632" strokeWidth="2.3" />
+        </g>
 
         {/* Floating Hearts Bursting Above the Embrace */}
         <g className="hug-hearts">
