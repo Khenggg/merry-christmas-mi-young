@@ -1189,8 +1189,9 @@ export function App() {
             </div>
           )}
 
-          {/* Bottom-right Gesture Badge: 54px luxury hand icon when camera off, 88px live vector skeleton when camera on */}
+          {/* Bottom-right Gesture Badge: hidden while FOCUS card overlay is open so it never overlaps the reply form! */}
           {introDone &&
+            sceneState !== 'FOCUS' &&
             (handActive ? (
               <div
                 className="pointer-events-none fixed right-4 bottom-[calc(env(safe-area-inset-bottom,0px)+1.15rem)] z-30 h-[88px] w-[88px] overflow-hidden rounded-xl border border-[#f5d07a]/45 bg-[#07070e]/82 shadow-[0_8px_28px_rgba(0,0,0,0.68),0_0_18px_rgba(245,208,122,0.16)] backdrop-blur-md sm:right-6 sm:bottom-6"

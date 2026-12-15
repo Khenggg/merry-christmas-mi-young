@@ -165,16 +165,18 @@ function KneelingBoyRig({ x, y, scale = 1 }: { x: number; y: number; scale?: num
           <path d="M-8 0 L0 7 L8 0" fill="#d94632" strokeWidth="2" />
 
           {/* Outstretched Arm Offering the Sparkling Miniature Hand Mirror */}
-          <g className="boy-mirror-offer" transform="translate(18 10)">
-            <path d="M-6 2 Q8 0 22 -4" fill="none" stroke="#fde0c8" strokeWidth="7" />
-            <path d="M-6 2 Q8 0 22 -4" fill="none" stroke="#2b1e16" strokeWidth="2.2" />
-            <circle cx="23" cy="-4" r="4.2" fill="#fde0c8" />
-            {/* Miniature sparkling golden hand mirror */}
-            <g transform="translate(27 -16) rotate(14)">
-              <circle cx="0" cy="-6" r="18" fill="url(#p-diamond-aura)" opacity="0.72" stroke="none" />
-              <rect x="-2.2" y="4" width="4.4" height="14" rx="2" fill="#e5b855" strokeWidth="1.4" />
-              <ellipse cx="0" cy="-6" rx="9" ry="11.5" fill="#e8be5f" strokeWidth="1.6" />
-              <ellipse cx="0" cy="-6" rx="6.6" ry="8.8" fill="url(#p-mirror-glass)" stroke="#9c6e1f" strokeWidth="1.1" />
+          <g transform="translate(18 10)">
+            <g className="boy-mirror-offer">
+              <path d="M-6 2 Q8 0 22 -4" fill="none" stroke="#fde0c8" strokeWidth="7" />
+              <path d="M-6 2 Q8 0 22 -4" fill="none" stroke="#2b1e16" strokeWidth="2.2" />
+              <circle cx="23" cy="-4" r="4.2" fill="#fde0c8" />
+              {/* Miniature sparkling golden hand mirror */}
+              <g transform="translate(27 -16) rotate(14)">
+                <circle cx="0" cy="-6" r="18" fill="url(#p-diamond-aura)" opacity="0.72" stroke="none" />
+                <rect x="-2.2" y="4" width="4.4" height="14" rx="2" fill="#e5b855" strokeWidth="1.4" />
+                <ellipse cx="0" cy="-6" rx="9" ry="11.5" fill="#e8be5f" strokeWidth="1.6" />
+                <ellipse cx="0" cy="-6" rx="6.6" ry="8.8" fill="url(#p-mirror-glass)" stroke="#9c6e1f" strokeWidth="1.1" />
+              </g>
             </g>
           </g>
         </g>
@@ -285,7 +287,7 @@ function SurprisedMiYoungRig({ x, y, scale = 1 }: { x: number; y: number; scale?
  */
 function HuggingCoupleRig() {
   return (
-    <g transform="translate(210 318) scale(1.16)">
+    <g transform="translate(210 248) scale(1.04)">
       <g className="hug-couple">
         <circle className="hug-aura" cx="0" cy="-10" r="102" fill="url(#p-hug-aura)" />
         <ellipse cx="0" cy="52" rx="46" ry="8" fill="#04050a" opacity="0.44" />
@@ -716,7 +718,7 @@ export function ProposalFinale({
             <path
               d={
                 phase === 'accepted'
-                  ? 'M-360 392 Q-40 352 210 362 T780 392 L780 940 L-360 940 Z'
+                  ? 'M-360 326 Q-40 288 210 298 T780 326 L780 940 L-360 940 Z'
                   : 'M-360 404 Q-40 366 210 376 T780 404 L780 940 L-360 940 Z'
               }
               fill="url(#p-ground)"
@@ -730,7 +732,7 @@ export function ProposalFinale({
               </g>
             ) : (
               <g key="act-hug">
-                <g transform="translate(210 112) scale(0.84)">
+                <g transform="translate(210 92) scale(0.76)">
                   <circle cx="0" cy="0" r="56" fill="url(#p-hug-aura)" opacity="0.72" />
                   <polygon
                     points="0,-20 5.5,-7 19.5,-5.8 8.8,3.6 12.2,17.5 0,10 -12.2,17.5 -8.8,3.6 -19.5,-5.8 -5.5,-7"
@@ -863,25 +865,25 @@ export function ProposalFinale({
             </div>
           </div>
         ) : (
-          <div className="animate-card-reveal rounded-[24px] border border-[#ffbbbd]/45 bg-[#120d1a]/88 p-4 text-center shadow-[0_0_55px_rgba(255,168,176,0.22),0_20px_60px_rgba(0,0,0,0.84)] backdrop-blur-xl sm:p-5">
-            <p className="font-story-serif text-[11px] font-semibold tracking-[0.22em] text-[#ffd97d]/92 uppercase">
+          <div className="animate-card-reveal rounded-[24px] border border-[#ffbbbd]/45 bg-[#120d1a]/88 p-3.5 text-center shadow-[0_0_55px_rgba(255,168,176,0.22),0_20px_60px_rgba(0,0,0,0.84)] backdrop-blur-xl sm:p-5">
+            <p className="font-story-serif text-[10.5px] font-semibold tracking-[0.2em] text-[#ffd97d]/92 uppercase">
               GIÁNG SINH ĐẦU TIÊN • CHỐT ĐƠN NHA MI YOUNG 🪞
             </p>
-            <h1 className="font-story-serif gold-title-glow mt-1 text-[1.4rem] leading-[1.22] font-semibold sm:text-[1.74rem]">
+            <h1 className="font-story-serif gold-title-glow mt-0.5 text-[1.28rem] leading-[1.2] font-semibold sm:text-[1.7rem]">
               Anh yêu Mi Young nhiều lắm! 💛
             </h1>
-            <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#faeede]/90 sm:text-[13px]">
+            <p className="mt-1 text-[12px] leading-snug text-[#faeede]/90 sm:text-[13px]">
               Từ nay hết “chưa là gì của nhau” rồi nha — đợi anh tranh thủ từ Đại Ngãi lên Thủ Dầu Một dẫn em đi ăn đủ món và đón mùa Nô-ên thật ấm áp bên nhau ✨
             </p>
 
-            <div className="mt-2 inline-block rounded-full border border-[#ffd97d]/35 bg-[#f5d07a]/12 px-3 py-0.5 text-[11px] text-[#ffe9b5]">
+            <div className="mt-1.5 inline-block rounded-full border border-[#ffd97d]/35 bg-[#f5d07a]/12 px-2.5 py-0.5 text-[10.5px] text-[#ffe9b5]">
               {dodgeCount > 0
                 ? `😜 Bắt quả tang Mi Young cố bấm nút Không ${dodgeCount} lần nha =)))`
                 : '🥰 Bấm Có liền không do dự luôn, thương Mi Young quá trời 💛'}
             </div>
 
             {!noteSent ? (
-              <div className="mt-2.5 flex items-center gap-2">
+              <div className="mt-2 flex items-center gap-2">
                 <input
                   type="text"
                   maxLength={220}
@@ -894,19 +896,19 @@ export function ProposalFinale({
                     }
                   }}
                   placeholder="Nhắn 1 câu cho yêu dấu🖇️ nò..."
-                  className="flex-1 rounded-full border border-[#f5d07a]/28 bg-[#181426]/90 px-3.5 py-2 text-xs text-[#fff5dc] placeholder-[#f5e7c6]/45 outline-none focus:border-[#f5d07a]/75 select-text"
+                  className="flex-1 rounded-full border border-[#f5d07a]/28 bg-[#181426]/90 px-3 py-1.5 text-xs text-[#fff5dc] placeholder-[#f5e7c6]/45 outline-none focus:border-[#f5d07a]/75 select-text"
                 />
                 <button
                   type="button"
                   disabled={!celebrationNote.trim() || sendingNote}
                   onClick={() => void handleSendCelebrationNote()}
-                  className="cursor-pointer rounded-full border border-[#f5d07a]/55 bg-[#f5d07a]/20 px-3.5 py-2 text-xs font-semibold text-[#fff0c6] transition hover:bg-[#f5d07a]/32 active:scale-95 disabled:opacity-40"
+                  className="cursor-pointer rounded-full border border-[#f5d07a]/55 bg-[#f5d07a]/20 px-3.5 py-1.5 text-xs font-semibold text-[#fff0c6] transition hover:bg-[#f5d07a]/32 active:scale-95 disabled:opacity-40"
                 >
                   {sendingNote ? '...' : 'Gửi 💌'}
                 </button>
               </div>
             ) : (
-              <p className="mt-2 text-xs font-medium text-[#b8f7d9]">
+              <p className="mt-1.5 text-xs font-medium text-[#b8f7d9]">
                 💌 Anh nhận được rồi nha Mi Young ✓
               </p>
             )}
@@ -917,7 +919,7 @@ export function ProposalFinale({
                 onUiTap?.()
                 onClose()
               }}
-              className="mt-3 w-full cursor-pointer rounded-full border border-[#ffeab0]/85 bg-gradient-to-r from-[#d49d3e] via-[#f5d07a] to-[#d9a446] px-5 py-2.5 text-[13px] font-semibold text-[#171005] shadow-[0_0_28px_rgba(245,208,122,0.38)] transition hover:brightness-105 active:scale-[0.98] sm:py-3 sm:text-[13.5px]"
+              className="mt-2.5 w-full cursor-pointer rounded-full border border-[#ffeab0]/85 bg-gradient-to-r from-[#d49d3e] via-[#f5d07a] to-[#d9a446] px-5 py-2 text-[12.5px] font-semibold text-[#171005] shadow-[0_0_28px_rgba(245,208,122,0.38)] transition hover:brightness-105 active:scale-[0.98] sm:py-3 sm:text-[13.5px]"
             >
               Quay lại ngắm cây thông 3D 🎄
             </button>

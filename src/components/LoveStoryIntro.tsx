@@ -152,28 +152,30 @@ function CharlieBoyRig({
 
           {/* Optional Red Diamond Kite (directly from uploaded reference!) */}
           {holdingKite && (
-            <g className="boy-kite" transform="translate(24 14)">
-              <path d="M-6 4 Q2 8 10 4" fill="none" stroke="#fde0c8" strokeWidth="6" />
-              <path d="M-6 4 Q2 8 10 4" fill="none" stroke="#2b1e16" strokeWidth="2.2" />
-              <circle cx="11" cy="4" r="4" fill="#fde0c8" strokeWidth="2.2" />
-              {/* Kite string trailing down */}
-              <path
-                d="M12 18 Q18 32 8 42"
-                fill="none"
-                stroke="#f5d07a"
-                strokeWidth="1.6"
-                strokeDasharray="3 2"
-              />
-              {/* Diamond Red Kite */}
-              <g transform="translate(14 -4) rotate(-14)">
-                <polygon
-                  points="0,-24 15,0 0,24 -15,0"
-                  fill="#df503a"
-                  stroke="#2b1e16"
-                  strokeWidth="2.3"
+            <g transform="translate(24 14)">
+              <g className="boy-kite">
+                <path d="M-6 4 Q2 8 10 4" fill="none" stroke="#fde0c8" strokeWidth="6" />
+                <path d="M-6 4 Q2 8 10 4" fill="none" stroke="#2b1e16" strokeWidth="2.2" />
+                <circle cx="11" cy="4" r="4" fill="#fde0c8" strokeWidth="2.2" />
+                {/* Kite string trailing down */}
+                <path
+                  d="M12 18 Q18 32 8 42"
+                  fill="none"
+                  stroke="#f5d07a"
+                  strokeWidth="1.6"
+                  strokeDasharray="3 2"
                 />
-                <line x1="0" y1="-24" x2="0" y2="24" stroke="#5c2818" strokeWidth="1.6" />
-                <line x1="-15" y1="0" x2="15" y2="0" stroke="#5c2818" strokeWidth="1.6" />
+                {/* Diamond Red Kite */}
+                <g transform="translate(14 -4) rotate(-14)">
+                  <polygon
+                    points="0,-24 15,0 0,24 -15,0"
+                    fill="#df503a"
+                    stroke="#2b1e16"
+                    strokeWidth="2.3"
+                  />
+                  <line x1="0" y1="-24" x2="0" y2="24" stroke="#5c2818" strokeWidth="1.6" />
+                  <line x1="-15" y1="0" x2="15" y2="0" stroke="#5c2818" strokeWidth="1.6" />
+                </g>
               </g>
             </g>
           )}
@@ -444,14 +446,16 @@ function MiYoungGirlRig({
           />
 
           {/* Signature Curly Top Hair Puff/Spiral (exact from reference!) */}
-          <g className="mi-hair-puff" transform="translate(0 -46)">
-            <circle cx="0" cy="0" r="10.5" fill="#f7d86c" strokeWidth="2.3" />
-            <path
-              d="M-6 -2 C-3 -8 4 -8 6 -2 C8 4 1 7 -4 3 C-7 0 -2 -5 3 -2"
-              fill="none"
-              stroke="#2b1e16"
-              strokeWidth="1.9"
-            />
+          <g transform="translate(0 -46)">
+            <g className="mi-hair-puff">
+              <circle cx="0" cy="0" r="10.5" fill="#f7d86c" strokeWidth="2.3" />
+              <path
+                d="M-6 -2 C-3 -8 4 -8 6 -2 C8 4 1 7 -4 3 C-7 0 -2 -5 3 -2"
+                fill="none"
+                stroke="#2b1e16"
+                strokeWidth="1.9"
+              />
+            </g>
           </g>
 
           {/* Subtle eyebrows */}
@@ -598,25 +602,27 @@ function AnimatedVectorStage({
         {!isEpilogue && sceneId === 'prologue' && (
           <g>
             {/* Glowing crescent moon & warm memory halo */}
-            <circle cx="315" cy="148" r="110" fill="url(#s-moon-glow)" opacity="0.68" />
-            <path d="M308 118 A30 30 0 1 0 338 158 A23 23 0 1 1 308 118 Z" fill="#fff3c8" />
+            <circle cx="315" cy="146" r="102" fill="url(#s-moon-glow)" opacity="0.65" />
+            <path d="M308 118 A28 28 0 1 0 336 156 A21 21 0 1 1 308 118 Z" fill="#fff3c8" />
 
-            {/* Subtle golden dream bubble of Mi Young high in the starry sky */}
-            <g className="dream-miyoung" transform="translate(302 222)" opacity="0.92">
-              <circle cx="0" cy="0" r="46" fill="#231c38" fillOpacity="0.62" stroke="#f5d07a" strokeOpacity="0.55" strokeWidth="1.6" strokeDasharray="4 4" />
-              <g transform="translate(0 6) scale(0.68)">
-                <MiYoungGirlRig x={0} y={0} mood="happy" holdingNotebook />
+            {/* Subtle golden dream bubble of Mi Young right in the starry sky (outer translate + inner GSAP float!) */}
+            <g transform="translate(298 228)">
+              <g className="dream-miyoung" opacity="0.94">
+                <circle cx="0" cy="0" r="46" fill="#231c38" fillOpacity="0.66" stroke="#f5d07a" strokeOpacity="0.6" strokeWidth="1.6" strokeDasharray="4 4" />
+                <g transform="translate(0 6) scale(0.68)">
+                  <MiYoungGirlRig x={0} y={0} mood="happy" holdingNotebook />
+                </g>
               </g>
             </g>
 
             {/* Distant winter pine trees */}
             <g fill="#0c1324" opacity="0.72">
               {[
-                { x: -160, y: 412, s: 1.1 },
-                { x: -45, y: 406, s: 1.2 },
-                { x: 48, y: 410, s: 0.9 },
-                { x: 378, y: 408, s: 1.0 },
-                { x: 488, y: 412, s: 1.15 },
+                { x: -160, y: 378, s: 1.1 },
+                { x: -45, y: 372, s: 1.2 },
+                { x: 48, y: 376, s: 0.9 },
+                { x: 378, y: 374, s: 1.0 },
+                { x: 488, y: 378, s: 1.15 },
               ].map((t, i) => (
                 <g key={i} transform={`translate(${t.x} ${t.y}) scale(${t.s})`}>
                   <polygon points="0,-108 -24,-46 24,-46" />
@@ -627,10 +633,10 @@ function AnimatedVectorStage({
             </g>
 
             {/* Snowy hill */}
-            <path d="M-360 398 Q-40 356 210 368 T780 398 L780 860 L-360 860 Z" fill="url(#s-hill-dark)" />
+            <path d="M-360 364 Q-40 324 210 336 T780 364 L780 860 L-360 860 Z" fill="url(#s-hill-dark)" />
 
             {/* Charlie-style Boy standing on hill holding his red kite, gazing warmly up-right */}
-            <CharlieBoyRig x={144} y={326} scale={1.1} mood="curious" lookRight facingUp holdingKite />
+            <CharlieBoyRig x={138} y={288} scale={1.04} mood="curious" lookRight facingUp holdingKite />
           </g>
         )}
 
@@ -638,14 +644,14 @@ function AnimatedVectorStage({
         {!isEpilogue && sceneId === 'winter_alone' && (
           <g>
             {/* Glowing vintage streetlamp */}
-            <g transform="translate(324 126)">
+            <g transform="translate(324 114)">
               <circle cx="0" cy="24" r="105" fill="url(#s-warm-lamp)" className="street-lamp-glow" />
-              <line x1="0" y1="26" x2="0" y2="270" stroke="#28344f" strokeWidth="5" />
+              <line x1="0" y1="26" x2="0" y2="250" stroke="#28344f" strokeWidth="5" />
               <path d="M-16 26 L16 26 L10 6 L-10 6 Z" fill="#ffe7a8" opacity="0.9" stroke="#2b1e16" strokeWidth="2" />
             </g>
 
             {/* Empty winter park bench */}
-            <g transform="translate(105 344)" opacity="0.62">
+            <g transform="translate(105 318)" opacity="0.62">
               <rect x="-42" y="-12" width="84" height="7" rx="3" fill="#3a2f3d" />
               <rect x="-42" y="-2" width="84" height="7" rx="3" fill="#3a2f3d" />
               <rect x="-36" y="5" width="5" height="22" fill="#231c29" />
@@ -653,11 +659,11 @@ function AnimatedVectorStage({
             </g>
 
             {/* Wet wintry footpath */}
-            <path d="M-360 386 Q-40 358 210 366 T780 386 L780 860 L-360 860 Z" fill="url(#s-hill-dark)" />
-            <ellipse cx="210" cy="392" rx="140" ry="12" fill="#ffe5a3" opacity="0.08" />
+            <path d="M-360 356 Q-40 328 210 338 T780 356 L780 860 L-360 860 Z" fill="url(#s-hill-dark)" />
+            <ellipse cx="210" cy="364" rx="140" ry="12" fill="#ffe5a3" opacity="0.08" />
 
             {/* Boy walking quietly alone with kite */}
-            <CharlieBoyRig x={210} y={320} scale={1.12} mood="lonely" holdingKite />
+            <CharlieBoyRig x={210} y={292} scale={1.06} mood="lonely" holdingKite />
           </g>
         )}
 
@@ -665,29 +671,31 @@ function AnimatedVectorStage({
         {!isEpilogue && sceneId === 'night_owl_dec4' && (
           <g>
             {/* Bedroom night window */}
-            <g transform="translate(210 198)">
-              <rect x="-118" y="-92" width="236" height="162" rx="12" fill="#0b1329" stroke="#2b3a5e" strokeWidth="3.5" />
-              <line x1="0" y1="-92" x2="0" y2="70" stroke="#2b3a5e" strokeWidth="2.8" />
-              <line x1="-118" y1="-10" x2="118" y2="-10" stroke="#2b3a5e" strokeWidth="2.8" />
-              <path d="M62 -64 A18 18 0 1 0 82 -40 A14 14 0 1 1 62 -64 Z" fill="#fff2c4" opacity="0.88" />
-              <circle cx="-68" cy="-58" r="2" fill="#fff4cf" />
-              <circle cx="-34" cy="-34" r="1.6" fill="#fff4cf" />
+            <g transform="translate(210 182)">
+              <rect x="-118" y="-82" width="236" height="148" rx="12" fill="#0b1329" stroke="#2b3a5e" strokeWidth="3.5" />
+              <line x1="0" y1="-82" x2="0" y2="66" stroke="#2b3a5e" strokeWidth="2.8" />
+              <line x1="-118" y1="-8" x2="118" y2="-8" stroke="#2b3a5e" strokeWidth="2.8" />
+              <path d="M62 -56 A18 18 0 1 0 82 -32 A14 14 0 1 1 62 -56 Z" fill="#fff2c4" opacity="0.88" />
+              <circle cx="-68" cy="-50" r="2" fill="#fff4cf" />
+              <circle cx="-34" cy="-28" r="1.6" fill="#fff4cf" />
             </g>
 
             {/* Warm floor & desk surface */}
-            <path d="M-360 390 L780 390 L780 860 L-360 860 Z" fill="#0d1324" />
-            <circle cx="230" cy="322" r="95" fill="url(#s-moon-glow)" className="dorm-phone-glow" opacity="0.46" />
+            <path d="M-360 358 L780 358 L780 860 L-360 860 Z" fill="#0d1324" />
+            <circle cx="230" cy="296" r="95" fill="url(#s-moon-glow)" className="dorm-phone-glow" opacity="0.46" />
 
-            {/* Floating glowing first message bubble "Thời đỉnh cao" */}
-            <g className="first-msg-bubble" transform="translate(268 236)">
-              <rect x="-78" y="-22" width="156" height="42" rx="21" fill="#182240" stroke="#ffd97d" strokeWidth="1.8" />
-              <text x="0" y="4" textAnchor="middle" fill="#fff3d2" fontSize="13.5" fontWeight="600">
-                “Thời đỉnh cao” ✨
-              </text>
+            {/* Floating glowing first message bubble "Thời đỉnh cao" (outer translate + inner GSAP!) */}
+            <g transform="translate(268 222)">
+              <g className="first-msg-bubble">
+                <rect x="-78" y="-20" width="156" height="40" rx="20" fill="#182240" stroke="#ffd97d" strokeWidth="1.8" />
+                <text x="0" y="4" textAnchor="middle" fill="#fff3d2" fontSize="13.5" fontWeight="600">
+                  “Thời đỉnh cao” ✨
+                </text>
+              </g>
             </g>
 
             {/* Boy holding glowing phone late at night */}
-            <CharlieBoyRig x={162} y={322} scale={1.1} mood="curious" lookRight holdingPhone />
+            <CharlieBoyRig x={156} y={292} scale={1.04} mood="curious" lookRight holdingPhone />
           </g>
         )}
 
@@ -695,26 +703,26 @@ function AnimatedVectorStage({
         {!isEpilogue && sceneId === 'morning_sunlight' && (
           <g>
             {/* Radiant golden sunrise breaking through winter clouds */}
-            <circle cx="210" cy="212" r="175" fill="url(#s-sun-glow)" className="sunset-glow" />
-            <circle cx="210" cy="212" r="48" fill="#fff4cb" opacity="0.9" />
+            <circle cx="210" cy="192" r="168" fill="url(#s-sun-glow)" className="sunset-glow" />
+            <circle cx="210" cy="192" r="46" fill="#fff4cb" opacity="0.9" />
 
             {/* Parting winter clouds */}
             <g className="cloud-part-l" fill="#2b2135" opacity="0.72">
-              <ellipse cx="78" cy="218" rx="84" ry="26" />
-              <ellipse cx="122" cy="230" rx="54" ry="20" />
+              <ellipse cx="78" cy="198" rx="84" ry="26" />
+              <ellipse cx="122" cy="210" rx="54" ry="20" />
             </g>
             <g className="cloud-part-r" fill="#2b2135" opacity="0.72">
-              <ellipse cx="342" cy="214" rx="86" ry="26" />
-              <ellipse cx="298" cy="228" rx="54" ry="20" />
+              <ellipse cx="342" cy="194" rx="86" ry="26" />
+              <ellipse cx="298" cy="208" rx="54" ry="20" />
             </g>
 
             {/* Warm golden meadow hill */}
-            <path d="M-360 392 Q-40 356 210 364 T780 392 L780 860 L-360 860 Z" fill="url(#s-hill-warm)" />
+            <path d="M-360 360 Q-40 326 210 336 T780 360 L780 860 L-360 860 Z" fill="url(#s-hill-warm)" />
 
             {/* Boy smiling brightly as Mi Young steps in with her daisy notebook */}
-            <CharlieBoyRig x={144} y={326} scale={1.06} mood="happy" lookRight />
+            <CharlieBoyRig x={144} y={294} scale={1.02} mood="happy" lookRight />
             <g className="mi-enter">
-              <MiYoungGirlRig x={274} y={324} scale={1.06} mood="happy" lookLeft holdingNotebook />
+              <MiYoungGirlRig x={274} y={292} scale={1.02} mood="happy" lookLeft holdingNotebook />
             </g>
           </g>
         )}
@@ -723,46 +731,50 @@ function AnimatedVectorStage({
         {!isEpilogue && sceneId === 'game_night' && (
           <g>
             {/* Neon Arcade Ring Glow */}
-            <circle cx="210" cy="245" r="145" fill="#7c3aed" opacity="0.14" />
+            <circle cx="210" cy="228" r="142" fill="#7c3aed" opacity="0.14" />
 
-            {/* Floating Voice Call & Nickname Pills */}
-            <g className="sss-badge" transform="translate(210 156)">
-              <rect x="-132" y="-22" width="264" height="44" rx="22" fill="#1b1436" stroke="#ffd97d" strokeWidth="1.8" />
-              <text x="0" y="5" textAnchor="middle" fill="#ffe7a8" fontSize="13.5" fontWeight="600">
-                📞 “Alo ông ơi game nè ông”
-              </text>
+            {/* Floating Voice Call & Nickname Pills (outer translate + inner GSAP!) */}
+            <g transform="translate(210 140)">
+              <g className="sss-badge">
+                <rect x="-132" y="-20" width="264" height="40" rx="20" fill="#1b1436" stroke="#ffd97d" strokeWidth="1.8" />
+                <text x="0" y="5" textAnchor="middle" fill="#ffe7a8" fontSize="13.5" fontWeight="600">
+                  📞 “Alo ông ơi game nè ông”
+                </text>
+              </g>
+            </g>
+
+            {/* 4:18 · 10/12 Nickname Pill */}
+            <g transform="translate(210 186)">
+              <g className="chat-lantern-1">
+                <rect x="-112" y="-14" width="224" height="28" rx="14" fill="#2c1738" stroke="#ffadbd" strokeWidth="1.4" />
+                <text x="0" y="4" textAnchor="middle" fill="#ffd8e2" fontSize="11.5" fontWeight="600">
+                  04:18 · 10/12 • Biệt danh: “thih đao”
+                </text>
+              </g>
             </g>
 
             {/* Live Audio Equalizer Bars between them */}
-            <g transform="translate(210 250)">
+            <g transform="translate(210 236)">
               {[-28, -18, -8, 2, 12, 22].map((bx, i) => (
                 <rect
                   key={i}
                   className="mic-eq-bar"
                   x={bx}
-                  y={-18}
+                  y={-16}
                   width="5"
-                  height="36"
+                  height="32"
                   rx="2.5"
                   fill={i % 2 === 0 ? '#7dd3fc' : '#ffadbd'}
                 />
               ))}
             </g>
 
-            {/* 4:18 · 10/12 Nickname Pill */}
-            <g className="chat-lantern-1" transform="translate(210 206)">
-              <rect x="-112" y="-15" width="224" height="30" rx="15" fill="#2c1738" stroke="#ffadbd" strokeWidth="1.4" />
-              <text x="0" y="4" textAnchor="middle" fill="#ffd8e2" fontSize="11.5" fontWeight="600">
-                04:18 · 10/12 • Biệt danh: “thih đao”
-              </text>
-            </g>
-
             {/* Ground */}
-            <path d="M-360 396 Q-40 366 210 374 T780 396 L780 860 L-360 860 Z" fill="#121126" />
+            <path d="M-360 364 Q-40 334 210 342 T780 364 L780 860 L-360 860 Z" fill="#121126" />
 
             {/* Boy & Mi Young wearing gaming headsets! */}
-            <CharlieBoyRig x={118} y={326} scale={1.04} mood="happy" lookRight wearingHeadset />
-            <MiYoungGirlRig x={302} y={324} scale={1.04} mood="cheer" lookLeft wearingHeadset />
+            <CharlieBoyRig x={118} y={292} scale={1.0} mood="happy" lookRight wearingHeadset />
+            <MiYoungGirlRig x={302} y={290} scale={1.0} mood="cheer" lookLeft wearingHeadset />
           </g>
         )}
 
@@ -770,22 +782,24 @@ function AnimatedVectorStage({
         {!isEpilogue && sceneId === 'dec12_confession' && (
           <g>
             {/* Glowing romantic rose-gold halo */}
-            <circle cx="210" cy="272" r="145" fill="url(#s-sun-glow)" className="sixth-halo" opacity="0.46" />
+            <circle cx="210" cy="256" r="142" fill="url(#s-sun-glow)" className="sixth-halo" opacity="0.46" />
 
-            {/* Floating beating heart between them */}
-            <g className="sixth-heart" transform="translate(210 278)">
-              <path
-                d="M0 16 C-16 2 -28 -8 -28 -20 C-28 -30 -20 -36 -11 -36 C-5 -36 0 -31 0 -26 C0 -31 5 -36 11 -36 C20 -36 28 -30 28 -20 C28 -8 16 2 0 16 Z"
-                fill="#ff8fa8"
-                stroke="#fff2cf"
-                strokeWidth="2.2"
-              />
+            {/* Floating beating heart between them (outer translate + inner GSAP!) */}
+            <g transform="translate(210 264)">
+              <g className="sixth-heart">
+                <path
+                  d="M0 16 C-16 2 -28 -8 -28 -20 C-28 -30 -20 -36 -11 -36 C-5 -36 0 -31 0 -26 C0 -31 5 -36 11 -36 C20 -36 28 -30 28 -20 C28 -8 16 2 0 16 Z"
+                  fill="#ff8fa8"
+                  stroke="#fff2cf"
+                  strokeWidth="2.2"
+                />
+              </g>
             </g>
 
-            <path d="M-360 400 Q-40 370 210 378 T780 400 L780 860 L-360 860 Z" fill="url(#s-hill-warm)" />
+            <path d="M-360 374 Q-40 344 210 352 T780 374 L780 860 L-360 860 Z" fill="url(#s-hill-warm)" />
 
-            <CharlieBoyRig x={136} y={332} scale={1.04} mood="moved" lookRight holdingPhone />
-            <MiYoungGirlRig x={286} y={330} scale={1.04} mood="happy" lookLeft holdingPhone />
+            <CharlieBoyRig x={136} y={306} scale={1.0} mood="moved" lookRight holdingPhone />
+            <MiYoungGirlRig x={286} y={304} scale={1.0} mood="happy" lookLeft holdingPhone />
           </g>
         )}
 
@@ -793,52 +807,57 @@ function AnimatedVectorStage({
         {!isEpilogue && sceneId === 'dec13_public' && (
           <g>
             {/* Warm String Fairy Lights */}
-            <path d="M-20 198 Q210 236 440 198" fill="none" stroke="#f5d07a" strokeOpacity="0.45" strokeWidth="1.6" />
+            <path d="M-20 198 Q210 232 440 198" fill="none" stroke="#f5d07a" strokeOpacity="0.45" strokeWidth="1.6" />
             {[46, 108, 174, 246, 312, 374].map((bx, i) => (
               <circle
                 key={i}
                 className="fairy-bulb"
                 cx={bx}
-                cy={212 + Math.sin((i / 5) * Math.PI) * 14}
+                cy={210 + Math.sin((i / 5) * Math.PI) * 14}
                 r="4.5"
                 fill={i % 2 === 0 ? '#ffe79e' : '#ffadbd'}
               />
             ))}
 
-            {/* Floating real memories */}
-            <g className="chat-lantern-1" transform="translate(114 252)">
-              <rect x="-78" y="-16" width="156" height="32" rx="16" fill="#26142a" stroke="#ffd97d" strokeWidth="1.4" />
-              <text x="0" y="4" textAnchor="middle" fill="#ffe7a8" fontSize="11.5" fontWeight="600">
-                13/12 • “yêu dấu🖇️”
-              </text>
+            {/* Floating real memories (outer translate + inner GSAP!) */}
+            <g transform="translate(114 238)">
+              <g className="chat-lantern-1">
+                <rect x="-78" y="-15" width="156" height="30" rx="15" fill="#26142a" stroke="#ffd97d" strokeWidth="1.4" />
+                <text x="0" y="4" textAnchor="middle" fill="#ffe7a8" fontSize="11.5" fontWeight="600">
+                  13/12 • “yêu dấu🖇️”
+                </text>
+              </g>
             </g>
-            <g className="chat-lantern-2" transform="translate(304 252)">
-              <rect x="-82" y="-16" width="164" height="32" rx="16" fill="#26142a" stroke="#ffadbd" strokeWidth="1.4" />
-              <text x="0" y="4" textAnchor="middle" fill="#ffd8e2" fontSize="11.5" fontWeight="600">
-                Công khai TikTok ✨
-              </text>
+            <g transform="translate(304 238)">
+              <g className="chat-lantern-2">
+                <rect x="-82" y="-15" width="164" height="30" rx="15" fill="#26142a" stroke="#ffadbd" strokeWidth="1.4" />
+                <text x="0" y="4" textAnchor="middle" fill="#ffd8e2" fontSize="11.5" fontWeight="600">
+                  Công khai TikTok ✨
+                </text>
+              </g>
             </g>
 
-            <path d="M-360 400 Q-40 370 210 378 T780 400 L780 860 L-360 860 Z" fill="url(#s-hill-warm)" />
+            <path d="M-360 374 Q-40 344 210 352 T780 374 L780 860 L-360 860 Z" fill="url(#s-hill-warm)" />
 
-            <CharlieBoyRig x={156} y={332} scale={1.06} mood="happy" lookRight />
-            <MiYoungGirlRig x={264} y={330} scale={1.06} mood="cheer" lookLeft />
+            <CharlieBoyRig x={156} y={308} scale={1.02} mood="happy" lookRight />
+            <MiYoungGirlRig x={264} y={306} scale={1.02} mood="cheer" lookLeft />
           </g>
         )}
 
-        {/* ========== CHƯƠNG VII: 11 Nights & 6:00 AM Record (Stats Showcase) ========== */}
+        {/* ========== CHƯƠNG VII: 11 Nights & 6:00 AM Record (Stats Showcase — zero overlap!) ========== */}
         {!isEpilogue && sceneId === 'our_records' && (
           <g>
             {/* Rotating Celestial Golden Rings behind stats */}
-            <g transform="translate(210 245)" opacity="0.32">
+            <g transform="translate(210 218)" opacity="0.32">
               <circle className="wrapped-ring-1" cx="0" cy="0" r="142" fill="none" stroke="#ffd97d" strokeWidth="1.5" strokeDasharray="8 10" />
               <circle className="wrapped-ring-2" cx="0" cy="0" r="106" fill="none" stroke="#ffadbd" strokeWidth="1.2" />
             </g>
 
-            <path d="M-360 404 Q-40 374 210 382 T780 404 L780 860 L-360 860 Z" fill="url(#s-hill-warm)" />
+            <path d="M-360 404 Q-40 376 210 384 T780 404 L780 860 L-360 860 Z" fill="url(#s-hill-warm)" />
 
-            <CharlieBoyRig x={156} y={340} scale={0.95} mood="happy" lookRight />
-            <MiYoungGirlRig x={264} y={338} scale={0.95} mood="happy" lookLeft />
+            {/* Cleanly positioned below the compact 2x2 stats HUD so BOTH faces are 100% clear! */}
+            <CharlieBoyRig x={156} y={366} scale={0.78} mood="happy" lookRight />
+            <MiYoungGirlRig x={264} y={364} scale={0.78} mood="cheer" lookLeft />
           </g>
         )}
 
@@ -847,7 +866,7 @@ function AnimatedVectorStage({
           <g>
             {/* Luminous Starlight Arch Bridge connecting Đại Ngãi <-> Thủ Dầu Một */}
             <path
-              d="M96 346 Q210 216 324 346"
+              d="M96 318 Q210 198 324 318"
               fill="none"
               stroke="url(#s-bridge-gold)"
               strokeWidth="3.2"
@@ -860,12 +879,12 @@ function AnimatedVectorStage({
             </g>
 
             {/* Twin Hills (Đại Ngãi left & Thủ Dầu Một right) */}
-            <path d="M-360 398 Q40 356 172 396 L172 860 L-360 860 Z" fill="url(#s-hill-dark)" />
-            <path d="M248 396 Q380 356 780 398 L780 860 L248 860 Z" fill="url(#s-hill-warm)" />
-            <path d="M-360 406 L780 406 L780 860 L-360 860 Z" fill="#070812" />
+            <path d="M-360 370 Q40 330 172 368 L172 860 L-360 860 Z" fill="url(#s-hill-dark)" />
+            <path d="M248 368 Q380 330 780 370 L780 860 L248 860 Z" fill="url(#s-hill-warm)" />
+            <path d="M-360 378 L780 378 L780 860 L-360 860 Z" fill="#070812" />
 
-            <CharlieBoyRig x={110} y={334} scale={1.02} mood="happy" lookRight facingUp />
-            <MiYoungGirlRig x={310} y={332} scale={1.02} mood="happy" lookLeft facingUp holdingNotebook />
+            <CharlieBoyRig x={110} y={304} scale={0.98} mood="happy" lookRight facingUp />
+            <MiYoungGirlRig x={310} y={302} scale={0.98} mood="happy" lookLeft facingUp holdingNotebook />
           </g>
         )}
 
@@ -875,30 +894,32 @@ function AnimatedVectorStage({
             {/* Drifting Northern Aurora Ribbon */}
             <g className="aurora-band">
               <path
-                d="M-320 132 Q-40 72 210 124 T760 96 L760 212 Q420 164 210 202 T-320 226 Z"
+                d="M-320 124 Q-40 66 210 118 T760 90 L760 206 Q420 158 210 196 T-320 220 Z"
                 fill="url(#s-aurora)"
               />
             </g>
 
-            {/* Radiant 5-Pointed Christmas Star */}
-            <g className="hero-star" transform={`translate(210 ${isEpilogue ? 142 : 168})`}>
-              <circle className="star-halo-pulse" cx="0" cy="0" r="64" fill="url(#s-moon-glow)" opacity="0.8" />
-              <polygon
-                points="0,-24 6.5,-8.5 23,-7 10.5,4.2 14.5,21 0,12 -14.5,21 -10.5,4.2 -23,-7 -6.5,-8.5"
-                fill="#ffeca8"
-                stroke="#fffbf0"
-                strokeWidth="1.3"
-              />
+            {/* Radiant 5-Pointed Christmas Star (outer translate + inner GSAP!) */}
+            <g transform={`translate(210 ${isEpilogue ? 138 : 156})`}>
+              <g className="hero-star">
+                <circle className="star-halo-pulse" cx="0" cy="0" r="64" fill="url(#s-moon-glow)" opacity="0.8" />
+                <polygon
+                  points="0,-24 6.5,-8.5 23,-7 10.5,4.2 14.5,21 0,12 -14.5,21 -10.5,4.2 -23,-7 -6.5,-8.5"
+                  fill="#ffeca8"
+                  stroke="#fffbf0"
+                  strokeWidth="1.3"
+                />
+              </g>
             </g>
 
             {/* Distant Snow-Dusted Pine Trees */}
             <g fill="#12182b" opacity="0.72">
               {[
-                { x: -160, y: 400, s: 1.1 },
-                { x: -42, y: 396, s: 1.2 },
-                { x: 46, y: 398, s: 0.9 },
-                { x: 374, y: 396, s: 1.0 },
-                { x: 472, y: 400, s: 1.15 },
+                { x: -160, y: 374, s: 1.1 },
+                { x: -42, y: 370, s: 1.2 },
+                { x: 46, y: 372, s: 0.9 },
+                { x: 374, y: 370, s: 1.0 },
+                { x: 472, y: 374, s: 1.15 },
               ].map((t, i) => (
                 <g key={i} transform={`translate(${t.x} ${t.y}) scale(${t.s})`}>
                   <polygon points="0,-108 -24,-46 24,-46" />
@@ -912,8 +933,8 @@ function AnimatedVectorStage({
             <path
               d={
                 isEpilogue
-                  ? 'M-360 356 Q-40 318 210 328 T780 356 L780 860 L-360 860 Z'
-                  : 'M-360 394 Q-40 356 210 366 T780 394 L780 860 L-360 860 Z'
+                  ? 'M-360 352 Q-40 314 210 324 T780 352 L780 860 L-360 860 Z'
+                  : 'M-360 364 Q-40 328 210 338 T780 364 L780 860 L-360 860 Z'
               }
               fill="url(#s-hill-warm)"
             />
@@ -921,15 +942,15 @@ function AnimatedVectorStage({
             {/* Boy & Mi Young standing happily together under the Christmas Star! */}
             <CharlieBoyRig
               x={168}
-              y={isEpilogue ? 266 : 326}
-              scale={isEpilogue ? 0.94 : 1.08}
+              y={isEpilogue ? 264 : 294}
+              scale={isEpilogue ? 0.94 : 1.02}
               mood="happy"
               lookRight
             />
             <MiYoungGirlRig
               x={252}
-              y={isEpilogue ? 264 : 324}
-              scale={isEpilogue ? 0.94 : 1.08}
+              y={isEpilogue ? 262 : 292}
+              scale={isEpilogue ? 0.94 : 1.02}
               mood="cheer"
               lookLeft
             />
@@ -1318,7 +1339,11 @@ export function LoveStoryIntro({
       <div
         ref={overlayRef}
         key={`hud-${step}`}
-        className="pointer-events-none fixed inset-x-0 top-[calc(env(safe-area-inset-top,0px)+4.6rem)] z-30 mx-auto w-full max-w-[440px] px-5"
+        className={`pointer-events-none fixed inset-x-0 z-30 mx-auto w-full max-w-[440px] px-4 ${
+          activeSceneId === 'our_records'
+            ? 'top-[calc(env(safe-area-inset-top,0px)+3.85rem)]'
+            : 'top-[calc(env(safe-area-inset-top,0px)+4.5rem)]'
+        }`}
       >
         {activeSceneId === 'night_owl_dec4' && (
           <div className="hud-pop inline-flex items-center gap-2 rounded-full border border-[#9cb9e8]/32 bg-[#070b18]/78 px-3.5 py-1 text-xs font-medium tracking-[0.12em] text-[#cfe0ff] backdrop-blur-md">
@@ -1356,45 +1381,45 @@ export function LoveStoryIntro({
         )}
 
         {activeSceneId === 'our_records' && (
-          <div className="mx-auto flex max-w-[344px] flex-col gap-2">
-            <div className="hud-pop self-center rounded-full border border-[#ffd97d]/45 bg-[#1b1520]/84 px-3 py-0.5 text-[10.5px] font-medium tracking-[0.14em] text-[#ffe399] backdrop-blur-md">
+          <div className="mx-auto flex max-w-[336px] flex-col gap-1.5">
+            <div className="hud-pop self-center rounded-full border border-[#ffd97d]/45 bg-[#1b1520]/84 px-2.5 py-0.5 text-[10px] font-medium tracking-[0.13em] text-[#ffe399] backdrop-blur-md">
               04/12 – 15/12 • KỶ LỤC CỦA HAI ĐỨA
             </div>
-            <div className="grid grid-cols-2 gap-2">
-              <div className="hud-pop rounded-2xl border border-[#f5d07a]/32 bg-[#131120]/84 px-3 py-2 text-center backdrop-blur-md">
-                <div className="font-story-serif gold-title-glow text-[1.24rem] leading-none font-bold">
+            <div className="grid grid-cols-2 gap-1.5">
+              <div className="hud-pop rounded-xl border border-[#f5d07a]/32 bg-[#131120]/84 px-2.5 py-1.5 text-center backdrop-blur-md">
+                <div className="font-story-serif gold-title-glow text-[1.12rem] leading-none font-bold">
                   11 đêm
                 </div>
-                <div className="mt-1 text-[10.5px] leading-tight text-[#f5e7c6]/82">
-                  thức khuya bên nhau liên tục
+                <div className="mt-0.5 text-[10px] leading-tight text-[#f5e7c6]/82">
+                  thức khuya bên nhau
                 </div>
               </div>
-              <div className="hud-pop rounded-2xl border border-[#f5d07a]/32 bg-[#131120]/84 px-3 py-2 text-center backdrop-blur-md">
-                <div className="font-story-serif gold-title-glow text-[1.24rem] leading-none font-bold">
+              <div className="hud-pop rounded-xl border border-[#f5d07a]/32 bg-[#131120]/84 px-2.5 py-1.5 text-center backdrop-blur-md">
+                <div className="font-story-serif gold-title-glow text-[1.12rem] leading-none font-bold">
                   06:00 AM
                 </div>
-                <div className="mt-1 text-[10.5px] leading-tight text-[#f5e7c6]/82">
+                <div className="mt-0.5 text-[10px] leading-tight text-[#f5e7c6]/82">
                   kỷ lục thức xuyên đêm
                 </div>
               </div>
-              <div className="hud-pop rounded-2xl border border-[#f5d07a]/32 bg-[#131120]/84 px-3 py-2 text-center backdrop-blur-md">
-                <div className="font-story-serif gold-title-glow text-[1.24rem] leading-none font-bold">
+              <div className="hud-pop rounded-xl border border-[#f5d07a]/32 bg-[#131120]/84 px-2.5 py-1.5 text-center backdrop-blur-md">
+                <div className="font-story-serif gold-title-glow text-[1.12rem] leading-none font-bold">
                   2+ năm
                 </div>
-                <div className="mt-1 text-[10.5px] leading-tight text-[#f5e7c6]/82">
-                  cất cậu trong góc nhỏ tim mình
+                <div className="mt-0.5 text-[10px] leading-tight text-[#f5e7c6]/82">
+                  cất cậu trong tim
                 </div>
               </div>
-              <div className="hud-pop rounded-2xl border border-[#f5d07a]/32 bg-[#131120]/84 px-3 py-2 text-center backdrop-blur-md">
-                <div className="font-story-serif gold-title-glow text-[1.24rem] leading-none font-bold">
+              <div className="hud-pop rounded-xl border border-[#f5d07a]/32 bg-[#131120]/84 px-2.5 py-1.5 text-center backdrop-blur-md">
+                <div className="font-story-serif gold-title-glow text-[1.12rem] leading-none font-bold">
                   04:18 AM
                 </div>
-                <div className="mt-1 text-[10.5px] leading-tight text-[#f5e7c6]/82">
+                <div className="mt-0.5 text-[10px] leading-tight text-[#f5e7c6]/82">
                   giờ linh 10/12 &amp; 12/12
                 </div>
               </div>
             </div>
-            <div className="hud-pop self-center rounded-full border border-[#f5d07a]/36 bg-[#171324]/86 px-3 py-1 text-center text-[10.5px] text-[#ffe9b3] backdrop-blur-md">
+            <div className="hud-pop self-center rounded-full border border-[#f5d07a]/36 bg-[#171324]/86 px-3 py-0.5 text-center text-[10px] text-[#ffe9b3] backdrop-blur-md">
               thih đao <span className="text-[#f5d07a]">→</span> yêu dấu🖇️{' '}
               <span className="text-[#f5d07a]">→</span> ăm chã húi 😘
             </div>
