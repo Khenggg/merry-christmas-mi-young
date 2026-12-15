@@ -122,17 +122,17 @@ function CharlieBoyRig({
           <path d="M-16 25 L-18 39 L-2 39 L0 33 L2 39 L18 39 L16 25 Z" fill="#233a5e" />
 
           {/* Clean outlined cartoon arms (dark outline FIRST, skin fill SECOND so there is never a dark line down the middle!) */}
-          {/* Left arm always rests naturally by his side */}
-          <path d="M-20 15 Q-24 23 -20 31" fill="none" stroke="#2b1e16" strokeWidth="9.4" />
-          <path d="M-20 15 Q-24 23 -20 31" fill="none" stroke="#fde0c8" strokeWidth="5.0" />
-          <circle cx="-20" cy="31.5" r="3.6" fill="#fde0c8" strokeWidth="2.2" />
+          {/* Left arm always rests naturally beside his pocket */}
+          <path d="M-20 14 Q-24 22 -23 30" fill="none" stroke="#2b1e16" strokeWidth="9.4" />
+          <path d="M-20 14 Q-24 22 -23 30" fill="none" stroke="#fde0c8" strokeWidth="5.0" />
+          <circle cx="-23" cy="31" r="3.6" fill="#fde0c8" strokeWidth="2.2" />
 
           {/* Right arm in default standing pose */}
           {!holdingKite && !holdingPhone && (
             <>
-              <path d="M20 15 Q24 23 20 31" fill="none" stroke="#2b1e16" strokeWidth="9.4" />
-              <path d="M20 15 Q24 23 20 31" fill="none" stroke="#fde0c8" strokeWidth="5.0" />
-              <circle cx="20" cy="31.5" r="3.6" fill="#fde0c8" strokeWidth="2.2" />
+              <path d="M20 14 Q24 22 23 30" fill="none" stroke="#2b1e16" strokeWidth="9.4" />
+              <path d="M20 14 Q24 22 23 30" fill="none" stroke="#fde0c8" strokeWidth="5.0" />
+              <circle cx="23" cy="31" r="3.6" fill="#fde0c8" strokeWidth="2.2" />
             </>
           )}
 
@@ -353,29 +353,32 @@ function MiYoungGirlRig({
           <path d="M16 17 L27 12 L24 22 L17 21 Z" fill="#6f9fc4" />
           <path d="M18 21 L26 26 L21 30 L16 24 Z" fill="#5e8eb5" />
 
-          {/* Clean outlined standing / phone arms behind puffed sleeves (outline FIRST, peach fill SECOND!) */}
+          {/* Clean outlined standing / phone arms angled gently outward so both hands clear her flared skirt! */}
           {!holdingNotebook && !holdingPhone && (
             <>
-              <path d="M-19 15 Q-24 23 -21 31" fill="none" stroke="#2b1e16" strokeWidth="9.0" />
-              <path d="M-19 15 Q-24 23 -21 31" fill="none" stroke="#fde0c8" strokeWidth="4.6" />
-              <circle cx="-21" cy="31.5" r="3.5" fill="#fde0c8" strokeWidth="2.1" />
+              <path d="M-19 14 Q-24 22 -25 29" fill="none" stroke="#2b1e16" strokeWidth="9.0" />
+              <path d="M-19 14 Q-24 22 -25 29" fill="none" stroke="#fde0c8" strokeWidth="4.6" />
+              <circle cx="-25.5" cy="30" r="3.5" fill="#fde0c8" strokeWidth="2.1" />
 
-              <path d="M19 15 Q24 23 21 31" fill="none" stroke="#2b1e16" strokeWidth="9.0" />
-              <path d="M19 15 Q24 23 21 31" fill="none" stroke="#fde0c8" strokeWidth="4.6" />
-              <circle cx="21" cy="31.5" r="3.5" fill="#fde0c8" strokeWidth="2.1" />
+              <path d="M19 14 Q24 22 25 29" fill="none" stroke="#2b1e16" strokeWidth="9.0" />
+              <path d="M19 14 Q24 22 25 29" fill="none" stroke="#fde0c8" strokeWidth="4.6" />
+              <circle cx="25.5" cy="30" r="3.5" fill="#fde0c8" strokeWidth="2.1" />
             </>
           )}
 
           {holdingPhone && !holdingNotebook && (
             <>
-              <path d="M19 15 Q24 23 21 31" fill="none" stroke="#2b1e16" strokeWidth="9.0" />
-              <path d="M19 15 Q24 23 21 31" fill="none" stroke="#fde0c8" strokeWidth="4.6" />
-              <circle cx="21" cy="31.5" r="3.5" fill="#fde0c8" strokeWidth="2.1" />
+              <path d="M19 14 Q24 22 25 29" fill="none" stroke="#2b1e16" strokeWidth="9.0" />
+              <path d="M19 14 Q24 22 25 29" fill="none" stroke="#fde0c8" strokeWidth="4.6" />
+              <circle cx="25.5" cy="30" r="3.5" fill="#fde0c8" strokeWidth="2.1" />
 
-              <path d="M-19 15 Q-25 19 -20 22" fill="none" stroke="#2b1e16" strokeWidth="9.0" />
-              <path d="M-19 15 Q-25 19 -20 22" fill="none" stroke="#fde0c8" strokeWidth="4.6" />
+              <path d="M-19 14 Q-26 19 -21 22" fill="none" stroke="#2b1e16" strokeWidth="9.0" />
+              <path d="M-19 14 Q-26 19 -21 22" fill="none" stroke="#fde0c8" strokeWidth="4.6" />
             </>
           )}
+
+          {/* Warm Neck connecting head smoothly to collar */}
+          <rect x="-4.5" y="-5" width="9" height="8" fill="#fde0c8" strokeWidth="2" />
 
           {/* Puffed Sleeves */}
           <circle cx="-18" cy="11" r="7.5" fill="#6f9fc4" />
